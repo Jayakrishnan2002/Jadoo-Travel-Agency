@@ -1,0 +1,125 @@
+.services {
+  padding: 100px 0;
+  position: relative;
+  background: #fff;
+  width: 100%;
+  display: flex;
+  justify-content: center; 
+}
+
+:global(.container) {
+  width: 100%;
+  max-width: 1440px; 
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.label {
+  text-align: center;
+  font-family: Poppins;
+  color: #5E6282;
+  text-transform: uppercase;
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+}
+
+.heading {
+  font-size: 50px;
+  text-align: center;
+  color: #14183E;
+  font-family: Volkhov;
+  margin-bottom: 90px; 
+  font-weight: 700;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 45px; 
+  position: relative;
+  width: 100%;
+}
+
+.cardWrapper {
+  position: relative; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.card {
+  position: relative;
+  background: #ffffff; 
+  border-radius: 36px;
+  padding: 50px 30px; 
+  text-align: center;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 2; 
+  height: 100%;
+  width: 100%;
+  cursor: pointer;
+
+  &:hover, &.active {
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.06);
+    background: #fff;
+    transform: translateY(-5px); 
+    
+    & ~ .activeShape {
+       opacity: 1;
+    }
+  }
+}
+
+.activeShape {
+  position: absolute;
+  bottom: -30px; 
+  left: -30px;
+  width: 100px;
+  height: 100px;
+  background: #DF6951;
+  border-radius: 30px 0 15px 0;
+  z-index: 1; 
+  pointer-events: none;
+}
+
+.iconWrapper {
+  height: 100px;
+  margin-bottom: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    transition: all 0.4s ease;
+    object-fit: contain;
+  }
+}
+
+.dotsDecoration {
+  position: absolute;
+  top: 40px;
+  right: 5%; 
+  z-index: 0;
+}
+
+@media (max-width: 1200px) {
+  .grid {
+    gap: 30px;
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .grid { 
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .grid { 
+    grid-template-columns: 1fr; 
+  }
+  .activeShape { display: none; }
+}

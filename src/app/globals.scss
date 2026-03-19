@@ -1,0 +1,74 @@
+// app/globals.scss
+
+@import url('https://fonts.googleapis.com/css2?family=Volkhov:ital@0;1&family=Poppins:wght@400;500;600;700&display=swap');
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --color-primary:    #f1a501;
+  --color-secondary:  #df6951;
+  --color-accent:     #006380;
+  --color-dark:       #181e4b;
+  --color-text:       #5e6282;
+  --color-light-bg:   #f5f5f5;
+  --color-white:      #ffffff;
+
+  --font-heading: 'Volkhov', serif;
+  --font-body:    'Poppins', sans-serif;
+
+  --max-width: 1200px;
+  --section-padding: 80px 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background-color: var(--color-white);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  color: var(--color-dark);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section-label {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 12px;
+}

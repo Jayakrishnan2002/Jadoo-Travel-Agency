@@ -1,0 +1,251 @@
+.hero {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center; 
+  overflow: hidden;
+  background: #fff;
+}
+
+.blob {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 45vw; 
+  height: 100vh;
+  background: #FFF1DA;
+  border-bottom-left-radius: 60% 80%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.container {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1440px; 
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+}
+
+.content {
+  max-width: 650px; 
+  padding-top: 50px;
+  flex: 1;
+}
+
+.label {
+  font-size: 1.2rem;
+  font-family: poppins;
+  font-weight: 700;
+  color: #df6951;
+  text-transform: uppercase;
+  margin-bottom: 25px;
+  font-family: sans-serif;
+  display: block;
+}
+
+.heading {
+  font-size: clamp(2.5rem, 5.5vw, 5.2rem); 
+  line-height: 1.1;
+  color: #181E4B;
+  font-weight: 800;
+  margin-bottom: 30px;
+  font-family: Volkhov; 
+  letter-spacing: -4px;
+}
+
+.underline {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 15px;
+    left: -5%;
+    width: 110%;
+    height: 12px;
+    background: #DF6951;
+    border-radius: 50% 20%; 
+    z-index: -1;
+    opacity: 0.7;
+  }
+}
+
+.description {
+  font-size: 1.1rem;
+  font-family: Poppins;
+  line-height: 1.8;
+  color: #5E6282;
+  max-width: 450px;
+  margin-bottom: 40px;
+}
+
+.plane1 {
+  position: absolute;
+  top: 15%;
+  left: 55%; 
+  z-index: 1;
+  transform: rotate(-5deg);
+}
+
+.plane2 {
+  position: absolute;
+  top: 25%;
+  right: 5%; 
+  z-index: 1;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.btnPrimary {
+  background: #F1A501;
+  color: #fff;
+  padding: 18px 32px;
+  border-radius: 10px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  box-shadow: 0 20px 35px rgba(241, 165, 1, 0.2);
+  transition: transform 0.2s;
+
+  &:hover {
+    transform: translateY(-3px);
+  }
+}
+
+.btnPlay {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #686D77;
+  font-weight: 500;
+  font-size: 1rem;
+
+  .playIconContainer {
+    width: 52px;
+    height: 52px;
+    background: #df6951;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 15px 30px rgba(223, 105, 81, 0.3);
+  }
+}
+
+@media (max-width: 1200px) {
+  .container {
+    max-width: 90%;
+  }
+}
+
+@media (max-width: 992px) {
+  .hero {
+    height: auto;
+    padding: 100px 0;
+  }
+  .blob {
+    width: 100vw;
+    height: 50vh;
+    border-radius: 0;
+    opacity: 0.6;
+  }
+  .container {
+    flex-direction: column;
+    text-align: center;
+  }
+  .content {
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .plane1, .plane2 {
+    display: none;
+  }
+  .actions {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .description {
+    max-width: 100%;
+  }
+}
+@media (max-width: 600px) {
+  .hero {
+    padding: 10px 0 40px; 
+    min-height: auto; 
+  }
+
+  .container {
+    padding: 0 15px; 
+  }
+
+  .label {
+    font-size: 0.9rem; 
+    margin-bottom: 15px;
+  }
+
+  .heading {
+    font-size: 2.2rem; 
+    line-height: 1.2;
+    margin-bottom: 50px;
+  }
+
+  .underline {
+    &::after {
+      height: 8px; 
+      bottom: 8px;
+    }
+  }
+
+  .description {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    padding: 0 10px; 
+  }
+
+  .actions {
+    width: 100%; 
+    gap: 15px;
+    
+    .btnPrimary {
+      width: 60%; 
+      padding: 15px;
+      font-size: 0.95rem;
+    }
+
+    .btnPlay {
+      width: 100%;
+      margin-top: 15px;
+      justify-content: center; 
+      font-size: 0.95rem;
+      
+      .playIconContainer {
+        width: 45px;
+        height: 45px;
+      }
+    }
+  }
+
+  .blob {
+    opacity: 0.4;
+    height: 30vh;
+  }
+}
